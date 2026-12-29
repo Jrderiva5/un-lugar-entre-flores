@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un lugar entre flores</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080b10;
+  color: #fff;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+#inicio {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #202b35, #080b10 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 10;
+  transition: opacity 2s;
+  text-align: center;
+  padding: 25px;
+}
+
+#inicio h1 {
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+#inicio p {
+  color: #c5c5c5;
+  margin-bottom: 35px;
+}
+
+button {
+  background: transparent;
+  color: #f3d99b;
+  border: 1px solid #c9a96e;
+  padding: 13px 27px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #c9a96e;
+  color: #111;
+}
+
+#pagina {
+  display: none;
+  text-align: center;
+  animation: aparecer 2s;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  background: linear-gradient(#101b24, #17251d, #080b10);
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  font-weight: normal;
+  color: #f5dfad;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #d0d0d0;
+  font-style: italic;
+  font-size: 18px;
+}
+
+.jardin {
+  min-height: 90vh;
+  padding: 80px 20px;
+  background: radial-gradient(ellipse, #263b2b, #080b10 75%);
+}
+
+.jardin h2, .musica h2 {
+  color: #edce94;
+  font-weight: normal;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.jardin p {
+  color: #ccc;
+  margin-bottom: 45px;
+}
+
+.flores {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.flor {
+  font-size: 55px;
+  background: none;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  filter: drop-shadow(0 0 12px #e7c66c);
+  animation: flotar 3s infinite ease-in-out;
+}
+
+.flor:nth-child(even) {
+  animation-delay: 1s;
+}
+
+.flor:hover {
+  transform: scale(1.3);
+}
+
+.musica {
+  padding: 85px 20px;
+  background: linear-gradient(#080b10, #171b2b);
+}
+
+.cancion {
+  max-width: 560px;
+  margin: 35px auto;
+  padding: 20px;
+  border: 1px solid #655c48;
+  border-radius: 15px;
+  background: #ffffff08;
+}
+
+.cancion h3 {
+  color: #f0d49b;
+  margin-bottom: 18px;
+  font-weight: normal;
+}
+
+iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+}
+
+.final {
+  padding: 100px 25px;
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: radial-gradient(circle, #29332b, #080b10 75%);
+}
+
+.final h2 {
+  color: #edce94;
+  font-size: 35px;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+.final p {
+  max-width: 550px;
+  margin: 12px auto;
+  line-height: 1.9;
+  color: #dedede;
+  font-size: 18px;
+}
+
+#secreto {
+  display: none;
+  margin: 30px auto;
+  max-width: 450px;
+  padding: 20px;
+  color: #f4dfb4;
+  border: 1px solid #a18b60;
+  border-radius: 12px;
+  line-height: 1.8;
+  animation: aparecer 2s;
+}
+
+footer {
+  padding: 25px;
+  color: #777;
+  font-size: 13px;
+}
+
+.particula {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  color: #e7d19b;
+  animation: caer linear forwards;
+  z-index: 2;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="inicio">
+  <h1>Un lugar entre flores</h1>
+  <p>Hay cosas que no necesitan un nombre para sentirse.</p>
+  <button onclick="entrar()">Descubrir</button>
+</div>
+
+<main id="pagina">
+
+  <section class="hero">
+    <h1>Un lugar entre flores</h1>
+    <p>Quizá no sea casualidad que hayas llegado hasta aquí.</p>
+    <br><br>
+    <button onclick="document.getElementById('jardin').scrollIntoView({behavior:'smooth'})">
+      Continuar ↓
+    </button>
+  </section>
+
+  <section class="jardin" id="jardin">
+    <h2>Un pequeño jardín</h2>
+    <p>Algunas flores guardan algo más que pétalos...</p>
+
+    <div class="flores">
+      <button class="flor" onclick="secreto(1)">🌷</button>
+      <button class="flor" onclick="secreto(2)">🌼</button>
+      <button class="flor" onclick="secreto(3)">🌸</button>
+      <button class="flor" onclick="secreto(4)">🌻</button>
+      <button class="flor" onclick="secreto(5)">🌹</button>
+      <button class="flor" onclick="secreto(6)">🪻</button>
+    </div>
+
+    <div id="secreto"></div>
+  </section>
+
+  <section class="musica">
+    <h2>Un poco de música</h2>
+    <p>Dos canciones, dos formas de decir algo.</p>
+
+    <div class="cancion">
+      <h3>🌷 Dibujarte Flores — Anthrés</h3>
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/E17BqhakL6c"
+        title="Dibujarte Flores"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="cancion">
+      <h3>✨ Solo Pienso En Ti — Paulo Londra</h3>
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/1GS7wxWPaxc"
+        title="Solo Pienso En Ti"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Una última cosa...</h2>
+
+    <p>
+      No sé si algún día sabrás quién hizo esto,
+      y quizá tampoco sea necesario.
+    </p>
+
+    <p>
+      Solo quería dejarte un pequeño lugar
+      donde las flores, la música y algunas palabras
+      pudieran decir lo que a veces cuesta expresar.
+    </p>
+
+    <p>
+      Si llegaste hasta aquí, espero que te haya
+      sacado una sonrisa.
+    </p>
+
+    <br>
+
+    <button onclick="revelarFinal()">
+      Hay algo más...
+    </button>
+
+    <div id="mensajeFinal" style="display:none; margin-top:30px; color:#f0d49b; line-height:2;">
+      No todo lo bonito necesita ser explicado.
+      <br>
+      Algunas cosas simplemente se sienten. 🌷
+    </div>
+  </section>
+
+  <footer>
+    Un pequeño lugar, sin nombres.
+  </footer>
+
+</main>
+
+<script>
+function entrar() {
+  const inicio = document.getElementById('inicio');
+  inicio.style.opacity = '0';
+
+  setTimeout(() => {
+    inicio.style.display = 'none';
+    document.getElementById('pagina').style.display = 'block';
+    window.scrollTo(0, 0);
+  }, 1800);
+}
+
+const mensajes = {
+  1: "A veces, un pequeño detalle puede cambiar todo un día.",
+  2: "No hacen falta grandes motivos para regalar una sonrisa.",
+  3: "Hay personas que hacen especiales hasta los momentos más simples.",
+  4: "Ojalá nunca te falten motivos para florecer.",
+  5: "Algunas cosas bonitas llegan sin avisar.",
+  6: "Y algunas personas se quedan en nuestros pensamientos."
+};
+
+function secreto(numero) {
+  const caja = document.getElementById('secreto');
+  caja.innerText = mensajes[numero];
+  caja.style.display = 'block';
+}
+
+function revelarFinal() {
+  document.getElementById('mensajeFinal').style.display = 'block';
+}
+
+function crearParticula() {
+  const p = document.createElement('div');
+  p.className = 'particula';
+  p.textContent = Math.random() > 0.5 ? '✦' : '✧';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.fontSize = (10 + Math.random() * 15) + 'px';
+  p.style.animationDuration = (5 + Math.random() * 7) + 's';
+
+  document.body.appendChild(p);
+
+  setTimeout(() => p.remove(), 12000);
+}
+
+setInterval(crearParticula, 500);
+</script>
+
+</body>
+</html>
